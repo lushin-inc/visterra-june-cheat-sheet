@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Prospecting Playbook — Visterra Sales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kraft:#ECE3CF;
+    --kraft-2:#E3D8BE;
+    --paper:#F6F0DF;
+    --pine:#22392C;
+    --pine-2:#2E4A39;
+    --sage:#7C8A6B;
+    --orange:#D9531E;
+    --orange-soft:#E97A48;
+    --ink:#222019;
+    --ink-soft:#54503F;
+    --rule:rgba(34,57,44,.22);
+    --rule-soft:rgba(34,57,44,.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--kraft);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--orange);color:#fff;}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    background:var(--pine);
+    color:var(--paper);
+    border-bottom:5px solid var(--orange);
+    position:relative;
+    overflow:hidden;
+  }
+  header::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(246,240,223,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(246,240,223,.05) 1px,transparent 1px);
+    background-size:34px 34px;
+    pointer-events:none;
+  }
+  .header-inner{position:relative;padding:46px 24px 40px;max-width:1040px;margin:0 auto;}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--orange-soft);margin:0 0 18px;
+  }
+  h1{
+    font-family:'Saira Condensed',sans-serif;
+    font-weight:800;
+    font-size:clamp(44px,8vw,86px);
+    line-height:.92;
+    letter-spacing:-.01em;
+    text-transform:uppercase;
+    margin:0;
+  }
+  h1 .accent{color:var(--orange-soft);}
+  .sub{
+    margin:18px 0 0;max-width:600px;
+    color:rgba(246,240,223,.82);font-size:18px;
+  }
+  .meta{
+    margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 26px;
+    font-family:'Space Mono',monospace;font-size:12.5px;letter-spacing:.04em;
+    color:rgba(246,240,223,.6);
+  }
+  .meta b{color:var(--paper);font-weight:700;}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:58px 0;border-bottom:1px solid var(--rule-soft);}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;}
+  .sec-num{
+    font-family:'Space Mono',monospace;font-weight:700;font-size:15px;
+    color:var(--orange);background:var(--paper);
+    border:1.5px solid var(--orange);border-radius:50%;
+    width:38px;height:38px;flex:0 0 38px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  h2{
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    font-size:clamp(28px,4.5vw,40px);line-height:1;
+    text-transform:uppercase;letter-spacing:-.005em;margin:0;
+  }
+  .lead{color:var(--ink-soft);max-width:680px;margin:6px 0 30px;font-size:17px;}
+
+  /* ---------- THREE THINGS ---------- */
+  .stack{display:flex;flex-direction:column;gap:14px;}
+  .step{
+    display:flex;gap:20px;align-items:flex-start;
+    background:var(--paper);border:1px solid var(--rule);
+    border-left:6px solid var(--pine);
+    padding:22px 24px;border-radius:4px;
+  }
+  .step .k{
+    font-family:'Saira Condensed',sans-serif;font-weight:800;
+    font-size:46px;line-height:.8;color:var(--pine);opacity:.32;
+    flex:0 0 auto;min-width:46px;
+  }
+  .step h3{
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    font-size:23px;text-transform:uppercase;letter-spacing:.01em;
+    margin:2px 0 6px;
+  }
+  .step p{margin:0;color:var(--ink-soft);font-size:16px;}
+  .step.last{border-left-color:var(--orange);}
+  .step.last .k{color:var(--orange);}
+  .pull{
+    margin-top:24px;padding:18px 22px;
+    background:var(--pine);color:var(--paper);border-radius:4px;
+    font-size:16px;
+  }
+  .pull b{color:var(--orange-soft);}
+
+  /* ---------- TWO COLUMN COMPARE ---------- */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .card{
+    background:var(--paper);border:1px solid var(--rule);border-radius:4px;
+    padding:24px;
+  }
+  .card.in{border-top:5px solid var(--sage);}
+  .card.out{border-top:5px solid var(--orange);}
+  .card h3{
+    font-family:'Saira Condensed',sans-serif;font-weight:800;
+    font-size:26px;text-transform:uppercase;margin:0 0 4px;
+  }
+  .card .tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);}
+  .pc{margin-top:16px;}
+  .pc .row{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--rule-soft);font-size:15.5px;}
+  .pc .row:first-child{border-top:none;}
+  .badge{
+    font-family:'Space Mono',monospace;font-weight:700;font-size:11px;
+    padding:2px 7px;border-radius:3px;height:fit-content;letter-spacing:.05em;flex:0 0 auto;
+  }
+  .badge.pro{background:#dfe7d3;color:#3c5430;}
+  .badge.con{background:#f3d9cc;color:#9e3a17;}
+
+  /* ---------- LIST CRITERIA ---------- */
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .crit{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:24px;}
+  .crit h3{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:21px;text-transform:uppercase;margin:0 0 4px;}
+  .crit .note{font-size:13.5px;color:var(--ink-soft);margin:0 0 14px;font-style:italic;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:14px;background:var(--kraft-2);border:1px solid var(--rule);
+    padding:6px 12px;border-radius:20px;color:var(--ink);
+  }
+  .chip.no{text-decoration:line-through;color:var(--ink-soft);opacity:.7;}
+  .crit.green h3{color:var(--pine);}
+  .crit.green{border-top:5px solid var(--pine);}
+  .crit.dim{border-top:5px solid var(--sage);}
+
+  /* ---------- PIE ---------- */
+  .pie-grid{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center;}
+  .pie-wrap{display:flex;justify-content:center;}
+  .legend{display:flex;flex-direction:column;gap:2px;}
+  .leg{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--rule-soft);}
+  .leg:first-child{border-top:none;}
+  .dot{width:15px;height:15px;border-radius:3px;flex:0 0 auto;}
+  .leg .name{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.01em;}
+  .leg .desc{font-size:14px;color:var(--ink-soft);}
+  .star{color:var(--orange);font-family:'Space Mono',monospace;font-size:12px;margin-left:6px;}
+
+  /* ---------- SNP ---------- */
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+  .rule-card{background:var(--pine);color:var(--paper);border-radius:4px;padding:22px;}
+  .rule-card .n{font-family:'Space Mono',monospace;color:var(--orange-soft);font-size:13px;letter-spacing:.1em;}
+  .rule-card h3{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:21px;text-transform:uppercase;margin:8px 0 6px;}
+  .rule-card p{margin:0;font-size:14.5px;color:rgba(246,240,223,.78);}
+  .playbook{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:24px;}
+  .playbook h4{font-family:'Saira Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:18px;margin:0 0 12px;letter-spacing:.02em;}
+  .playbook ul{margin:0;padding-left:20px;}
+  .playbook li{margin-bottom:8px;font-size:15.5px;}
+
+  /* ---------- COOKBOOK ---------- */
+  .doc-test{
+    background:var(--orange);color:#fff;border-radius:4px;padding:20px 24px;margin-bottom:24px;
+    font-size:16px;
+  }
+  .doc-test b{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;display:block;margin-bottom:4px;letter-spacing:.02em;}
+  .tracker{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--rule);border-radius:4px;overflow:hidden;font-size:14.5px;}
+  .tracker th,.tracker td{padding:11px 12px;text-align:center;border:1px solid var(--rule-soft);}
+  .tracker th{background:var(--pine);color:var(--paper);font-family:'Saira Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:13px;}
+  .tracker td:first-child,.tracker th:first-child{text-align:left;font-weight:600;}
+  .tracker tr:nth-child(even) td{background:rgba(124,138,107,.08);}
+  .tracker .goal{font-family:'Space Mono',monospace;font-weight:700;color:var(--orange);}
+  .tracker .tot{background:var(--kraft-2)!important;font-weight:700;}
+
+  /* ---------- RADAR ---------- */
+  .funnel{display:flex;flex-direction:column;gap:10px;max-width:680px;}
+  .fstep{display:flex;align-items:center;gap:18px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:16px 22px;}
+  .fbar{height:14px;border-radius:7px;background:var(--orange);flex:0 0 auto;}
+  .fstep .l{font-family:'Saira Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:19px;}
+  .fstep .v{font-family:'Space Mono',monospace;font-weight:700;color:var(--pine);margin-left:auto;font-size:15px;}
+  .fstep small{display:block;color:var(--ink-soft);font-family:'Inter';font-weight:400;font-size:13px;text-transform:none;}
+
+  /* ---------- REFERRAL ENGINE ---------- */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px;}
+  .why .w{background:var(--kraft-2);border:1px dashed var(--rule);border-radius:4px;padding:18px;}
+  .why .w .h{font-family:'Saira Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:16px;margin-bottom:5px;}
+  .why .w p{margin:0;font-size:14px;color:var(--ink-soft);}
+
+  .script{
+    background:var(--pine);color:var(--paper);border-radius:6px;
+    padding:0;overflow:hidden;margin:24px 0;border:1px solid var(--pine-2);
+  }
+  .script .bar{
+    background:var(--pine-2);padding:10px 22px;
+    font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--orange-soft);
+    display:flex;align-items:center;gap:8px;
+  }
+  .script .body{padding:24px;}
+  .script .line{margin:0 0 14px;font-size:17px;line-height:1.55;}
+  .script .line:last-child{margin-bottom:0;}
+  .script .line.cue{color:var(--orange-soft);font-style:italic;font-size:14px;}
+  .script em{color:#fff;font-style:normal;border-bottom:2px solid var(--orange);padding-bottom:1px;}
+
+  /* CAPS */
+  .caps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0 8px;}
+  .capcard{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--orange);border-radius:4px;padding:20px;}
+  .capcard .big{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:38px;color:var(--orange);line-height:.8;}
+  .capcard h4{font-family:'Saira Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:17px;margin:8px 0 6px;}
+  .capcard p{margin:0;font-size:13.5px;color:var(--ink-soft);}
+
+  /* DELIGHT + INTRO */
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px;}
+  .mini{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:22px;}
+  .mini h4{font-family:'Saira Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:18px;margin:0 0 8px;}
+  .mini p{margin:0 0 8px;font-size:15px;color:var(--ink-soft);}
+  .mini .quote{background:var(--kraft-2);border-left:4px solid var(--orange);padding:12px 16px;border-radius:0 4px 4px 0;font-size:15px;color:var(--ink);margin-top:10px;}
+
+  /* ---------- TAKEAWAYS / FOOTER ---------- */
+  .take{background:var(--pine);color:var(--paper);border-radius:6px;padding:34px;}
+  .take h2{color:var(--paper);margin-bottom:18px;}
+  .take ol{margin:0;padding-left:22px;}
+  .take li{margin-bottom:12px;font-size:17px;}
+  .take li b{color:var(--orange-soft);}
+  footer{background:var(--ink);color:var(--kraft);padding:40px 0;}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center;}
+  .next{font-family:'Saira Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:22px;}
+  .next .accent{color:var(--orange-soft);}
+  footer p{margin:0;font-size:14px;color:rgba(236,227,207,.6);font-family:'Space Mono',monospace;}
+
+  @media(max-width:760px){
+    body{font-size:16px;}
+    .compare,.twocol,.three,.caps,.why,.mini-grid{grid-template-columns:1fr;}
+    .pie-grid{grid-template-columns:1fr;gap:24px;}
+    .tracker{font-size:12.5px;}
+    .tracker th,.tracker td{padding:8px 6px;}
+    .step{flex-direction:column;gap:8px;}
+    .step .k{font-size:38px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <p class="eyebrow">Lushin Training</p>
+    <h1>The Prospecting<br><span class="accent">Playbook</span></h1>
+    <p class="sub">Everything we whiteboarded in one place — how to pick the right targets, build a pipeline from more than one funnel, and turn happy clients into a steady stream of referrals.</p>
+    <div class="meta">
+      <span><b>Group</b> Visterra Sales Team</span>
+      <span><b>Focus</b> New business / hunting</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. THREE THINGS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>All of Sales = 3 Things</h2></div>
+    <p class="lead">Work them in this order. You can't fix the third one until the first two are solid. Get these right and a bad-mood day still produces.</p>
+    <div class="stack">
+      <div class="step">
+        <span class="k">1</span>
+        <div>
+          <h3>Quality of Prospect</h3>
+          <p>Am I targeting the right <b>kinds of companies</b>, and the right <b>people inside them</b>? Picture your favorite client ever — could you build a list of 50 more like them? Then nail your list quality: right addresses, real direct lines, not a stack of 1-800 voicemails.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="k">2</span>
+        <div>
+          <h3>Quality of Message</h3>
+          <p>The same problem feels different to a CEO than it does to a facilities manager. Lead with the pain point that's relevant to <b>the person in front of you</b> — not one generic pitch for the whole building.</p>
+        </div>
+      </div>
+      <div class="step last">
+        <span class="k">3</span>
+        <div>
+          <h3>It's a Numbers Game</h3>
+          <p>Once the first two are dialed in, it comes down to talking to enough people. This is where Cookbook lives (Section 06).</p>
+        </div>
+      </div>
+    </div>
+    <div class="pull">The freeing part: <b>it doesn't matter how you feel.</b> Flu, hangover, off day — if you're in front of the right companies and people with a solid message, you just have to talk to enough of them.</div>
+  </section>
+
+  <!-- 2. INBOUND VS OUTBOUND -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Inbound vs. Outbound</h2></div>
+    <p class="lead">Both have a pro and a con, and they're mirror images of each other. Outbound is harder — but it's the only one where <em>you</em> choose who you go after.</p>
+    <div class="compare">
+      <div class="card in">
+        <div class="tag">They come to you</div>
+        <h3>Inbound</h3>
+        <div class="pc">
+          <div class="row"><span class="badge pro">PRO</span><span>Already know who you are and have researched your website — easier conversation, they made the first move.</span></div>
+          <div class="row"><span class="badge con">CON</span><span>You don't get to pick. Often price-shopping, and usually the C &amp; D accounts — not the whales.</span></div>
+        </div>
+      </div>
+      <div class="card out">
+        <div class="tag">You go to them</div>
+        <h3>Outbound</h3>
+        <div class="pc">
+          <div class="row"><span class="badge pro">PRO</span><span>You get to pick the whales. Full control over which companies you chase.</span></div>
+          <div class="row"><span class="badge con">CON</span><span>Harder — you've got to get out of bed and go do it.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pull">Since outbound's whole advantage is <b>choosing</b>, don't waste it. Only point it at companies that fit your ideal profile.</div>
+  </section>
+
+  <!-- 3. BUILD THE LIST -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Build the Right List</h2></div>
+    <p class="lead">The traits that make a great client — integrity, cares about people, in growth mode — aren't things you can type into a search bar. So find the <em>searchable proxies</em>: where there's smoke, there's fire.</p>
+    <div class="twocol">
+      <div class="crit dim">
+        <h3>Can't Search For It</h3>
+        <p class="note">Real, but invisible to a filter</p>
+        <div class="chips">
+          <span class="chip no">High integrity</span>
+          <span class="chip no">Cares about their people</span>
+          <span class="chip no">In growth mode</span>
+          <span class="chip no">"Not the cheapest"</span>
+        </div>
+      </div>
+      <div class="crit green">
+        <h3>Searchable Proxies</h3>
+        <p class="note">What tends to point at those owners</p>
+        <div class="chips">
+          <span class="chip">Privately owned</span>
+          <span class="chip">50–200 employees</span>
+          <span class="chip">Service industry</span>
+          <span class="chip">Right region</span>
+        </div>
+      </div>
+    </div>
+    <div class="twocol" style="margin-top:18px;">
+      <div class="crit">
+        <h3>Your Drive-By / Map Read</h3>
+        <p class="note">What the field already taught you</p>
+        <div class="chips">
+          <span class="chip">Big lot &amp; parking lot</span>
+          <span class="chip">Lots of green space</span>
+          <span class="chip">Tired landscaping / dead trees</span>
+          <span class="chip">Sharp landscaping = spends money</span>
+        </div>
+      </div>
+      <div class="crit">
+        <h3>Route Density (your edge)</h3>
+        <p class="note">"We're already in the neighborhood"</p>
+        <div class="chips">
+          <span class="chip">Near existing accounts</span>
+          <span class="chip">Snow equipment already on site</span>
+          <span class="chip">Shareable mowing routes</span>
+          <span class="chip">Price-competitive story</span>
+        </div>
+      </div>
+    </div>
+    <div class="pull">Quick gut-check on targets: chasing companies that <b>do the work in-house</b> means making two sales — get them to outsource, <em>then</em> get them to pick you. Spend your time on the buyers who already outsource.</div>
+  </section>
+
+  <!-- 4. PROSPECTING PIE -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>The Prospecting Pie</h2></div>
+    <p class="lead">Don't run on one funnel. Slice your effort across several so the pipeline never goes dry when one slows down. Referrals get the biggest slice on purpose.</p>
+    <div class="pie-grid">
+      <div class="pie-wrap">
+        <svg viewBox="0 0 200 200" width="280" height="280" role="img" aria-label="Prospecting pie chart">
+          <!-- segments: referrals largest -->
+          <!-- Using stroke-dasharray donut technique -->
+          <g transform="rotate(-90 100 100)">
+            <circle r="60" cx="100" cy="100" fill="transparent" stroke="#D9531E" stroke-width="80" stroke-dasharray="113.1 377" stroke-dashoffset="0"></circle>
+            <circle r="60" cx="100" cy="100" fill="transparent" stroke="#22392C" stroke-width="80" stroke-dasharray="75.4 377" stroke-dashoffset="-113.1"></circle>
+            <circle r="60" cx="100" cy="100" fill="transparent" stroke="#7C8A6B" stroke-width="80" stroke-dasharray="62.8 377" stroke-dashoffset="-188.5"></circle>
+            <circle r="60" cx="100" cy="100" fill="transparent" stroke="#2E4A39" stroke-width="80" stroke-dasharray="50.3 377" stroke-dashoffset="-251.3"></circle>
+            <circle r="60" cx="100" cy="100" fill="transparent" stroke="#E97A48" stroke-width="80" stroke-dasharray="37.7 377" stroke-dashoffset="-301.6"></circle>
+            <circle r="60" cx="100" cy="100" fill="transparent" stroke="#B7A079" stroke-width="80" stroke-dasharray="37.7 377" stroke-dashoffset="-339.3"></circle>
+          </g>
+          <circle r="34" cx="100" cy="100" fill="#ECE3CF"></circle>
+          <text x="100" y="95" text-anchor="middle" font-family="'Saira Condensed',sans-serif" font-weight="800" font-size="20" fill="#22392C">YOUR</text>
+          <text x="100" y="113" text-anchor="middle" font-family="'Saira Condensed',sans-serif" font-weight="800" font-size="20" fill="#22392C">WEEK</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <div class="leg"><span class="dot" style="background:#D9531E"></span><div><span class="name">Referrals</span><span class="star">★ biggest slice</span><div class="desc">From current clients <em>and</em> strategic partners. Easiest business you'll ever get.</div></div></div>
+        <div class="leg"><span class="dot" style="background:#22392C"></span><div><span class="name">Networking</span><div class="desc">Events, golf outings, BOMA, association meetings — and the follow-up after.</div></div></div>
+        <div class="leg"><span class="dot" style="background:#7C8A6B"></span><div><span class="name">Drop-Ins / Walk-Ins</span><div class="desc">Working a target area in person, cataloging, leaving a card, following up.</div></div></div>
+        <div class="leg"><span class="dot" style="background:#2E4A39"></span><div><span class="name">Cold Calling</span><div class="desc">Off a real target list — the hardest, most-dedicated discipline.</div></div></div>
+        <div class="leg"><span class="dot" style="background:#E97A48"></span><div><span class="name">Lunch &amp; Learns</span><div class="desc">Get in front of a group through one warm contact, then expand inside their org.</div></div></div>
+        <div class="leg"><span class="dot" style="background:#B7A079"></span><div><span class="name">Private Events</span><div class="desc">Co-hosted with partners — bring everyone's best customers into one room.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. STRATEGIC NETWORKING PARTNERS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Strategic Networking Partners</h2></div>
+    <p class="lead">The fastest way to fill the referral slice. Find one or two non-competing reps who sell into the same buildings you do — then trade leads on purpose.</p>
+    <div class="three">
+      <div class="rule-card"><span class="n">RULE 01</span><h3>They Have to Sell</h3><p>They carry a number and have to hit it, just like you. That's what makes them motivated to trade.</p></div>
+      <div class="rule-card"><span class="n">RULE 02</span><h3>Same Buyers</h3><p>They're already standing in front of the same property managers and owners you want.</p></div>
+      <div class="rule-card"><span class="n">RULE 03</span><h3>Don't Compete</h3><p>Power washing, janitorial, windows, energy, carpentry, GCs — adjacent, never overlapping.</p></div>
+    </div>
+    <div class="playbook">
+      <h4>How to run them</h4>
+      <ul>
+        <li>You'll kiss a few frogs — build up to <b>one or two ideal partners</b> you'd be proud to refer.</li>
+        <li>Meet for coffee / lunch / beers <b>once or twice a month.</b></li>
+        <li><b>Teach each other what to look for.</b> "When you walk a property and see dirty windows, that's my partner — ask if they're open to an intro." They do the same for you.</li>
+        <li><b>Swap target lists.</b> "Here are 10 accounts I want in — know anyone? Now, what are yours?"</li>
+        <li>Co-host events and bring your best customers together. Trust gets built just by being in the room together — you don't even have to pitch.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. COOKBOOK -->
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Cookbook: Behavior &gt; Outcome</h2></div>
+    <p class="lead">A recipe Grandma finally shared: if you follow the steps, the cake turns out. Decide the <em>activities</em> that work, set a weekly number, track by day, and hold yourself to the behavior — let the results take care of themselves.</p>
+    <div class="doc-test">
+      <b>The Documentary Test</b>
+      Every activity on your list has to be something a camera crew following you around could <em>see you do</em>. "Drop in," "make a cold call," "ask for a referral" — yes. "Think about prospecting," "intend to follow up" — no.
+    </div>
+    <table class="tracker">
+      <thead>
+        <tr><th>Activity</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Weekly Goal</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Drop-ins</td><td>0</td><td>8</td><td>12</td><td>3</td><td>2</td><td class="goal">25</td></tr>
+        <tr><td>Cold calls</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="goal">set yours</td></tr>
+        <tr><td>Referral asks</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="goal">2</td></tr>
+        <tr class="tot"><td>Hit the total</td><td colspan="5">Crazy Monday? Stack the rest of the week so it still adds up.</td><td class="goal">✓</td></tr>
+      </tbody>
+    </table>
+    <div class="pull"><b>Call your shot</b> at the start of the week. Once you commit to "two referral asks this week," your brain starts spotting the openings — the opportunities show up. Do it consistently for three months and the pipeline fills. <em>(Even a Hall-of-Fame hitter bats .300 — they miss 7 of 10 and just keep swinging.)</em></div>
+  </section>
+
+  <!-- 7. RADAR -->
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Your Monthly Radar</h2></div>
+    <p class="lead">Work backward from revenue to the activity that drives it, so you always know how far along you are. Example below: a $1.2M / yr goal at a $15K average deal.</p>
+    <div class="funnel">
+      <div class="fstep"><span class="fbar" style="width:30px;"></span><span class="l">Revenue<small>The destination</small></span><span class="v">$100K / mo</span></div>
+      <div class="fstep"><span class="fbar" style="width:70px;"></span><span class="l">Deals Closed<small>$100K ÷ $15K avg</small></span><span class="v">6–7 / mo</span></div>
+      <div class="fstep"><span class="fbar" style="width:130px;"></span><span class="l">Meetings<small>~20% close rate</small></span><span class="v">~12 / mo</span></div>
+      <div class="fstep"><span class="fbar" style="width:200px;"></span><span class="l">First-Time Conversations<small>FTCs — the activity you control</small></span><span class="v">40–60 / mo</span></div>
+    </div>
+    <div class="pull">Pick your lane: <b>volume or efficiency.</b> Either is fine — just <em>know your numbers</em> and track them. (With an unlimited prospect pool, volume wins: a lower close rate beats a higher one when there's always a next door.)</div>
+  </section>
+
+  <!-- 8. REFERRAL ENGINE -->
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><h2>The Referral Engine</h2></div>
+    <p class="lead">The easiest business you'll get — and the slice most people leave on the table. Here's the full move, from why we skip it to the exact words.</p>
+
+    <div class="why">
+      <div class="w"><div class="h">Feels greedy</div><p>"They already pay me — why ask for more?" But people are <em>most</em> excited right after they buy. They're happy to tell others; they just won't think of it unless you ask.</p></div>
+      <div class="w"><div class="h">Don't know how</div><p>Worried it'll be awkward. The script below removes the awkward.</p></div>
+      <div class="w"><div class="h">Just forget</div><p>It simply doesn't cross your mind. That's a training problem — fix it with a Cookbook number.</p></div>
+    </div>
+
+    <div class="mini-grid">
+      <div class="mini">
+        <h4>Set an Ask Goal</h4>
+        <p>Detach completely from the outcome. Don't think "I need a referral from this person" — think "I need to do <b>7 asks</b> this month." Check the box, move on. That's what kills the greedy feeling.</p>
+        <div class="quote">Dan keeps a big <b>7</b> on the whiteboard — the words just have to come out of his mouth seven times a month.</div>
+      </div>
+      <div class="mini">
+        <h4>Watch for the Moment of Delight</h4>
+        <p>Your trigger is right after a win: they sign, they rave, a small job blooms into a big one (the "monkey's paw"). That's when you ask — the door is wide open.</p>
+        <div class="quote">"Not only did we get specked for the project — they'll spec us for <em>all</em> future projects." → that's your cue.</div>
+      </div>
+    </div>
+
+    <!-- THE ASK SCRIPT -->
+    <div class="script">
+      <div class="bar">▸ The Ask — say it like this</div>
+      <div class="body">
+        <p class="line">"That's awesome, man. Hey — <em>I need your help with something.</em>"</p>
+        <p class="line cue">(asking for help flips their brain into a different, more open mode)</p>
+        <p class="line">"I've grown the business by duplicating people I love working with. I'm trying to get <em>five new accounts</em> this year — I've got <em>two</em> so far."</p>
+        <p class="line">"Do you know anyone who…"</p>
+      </div>
+    </div>
+
+    <p class="lead" style="margin-bottom:8px;">Don't end on "anyone who needs landscaping" — that makes them <em>think</em>, and they'll draw a blank. Describe the <b>person</b> with CAPS so the names come easy. Add a "where would you see them?" prompt to take all the work out of it.</p>
+
+    <div class="caps">
+      <div class="capcard"><div class="big">C</div><h4>Characteristics</h4><p>Traits of your favorite client ever — "open and honest," "hears you out," "great communicator."</p></div>
+      <div class="capcard"><div class="big">A</div><h4>Alternatives</h4><p>What they tried before you — a smaller "chuck-in-a-truck," doing it in-house, a cheaper bid.</p></div>
+      <div class="capcard"><div class="big">P</div><h4>Pain Points</h4><p>The top two problems they had — communication, quality of work.</p></div>
+      <div class="capcard"><div class="big">S</div><h4>Symptoms</h4><p>Visible signs — dead trees, tired property, an owner who can't take a vacation.</p></div>
+    </div>
+    <div class="pull">Put it together: <b>"Do you know any colleagues in your office who manage portfolios we don't work with — folks you'd see at quarterly meetings or company events?"</b> See how that takes the thinking out of it for them?</div>
+
+    <!-- THE CLOSE SCRIPT -->
+    <div class="script">
+      <div class="bar">▸ When they say yes — lock the hand-off</div>
+      <div class="body">
+        <p class="line">"Great — can you do me a favor? <em>Talk to them, tell them about your experience with us, and tell them you think they should talk to us — but ask if they're open to it first.</em>"</p>
+        <p class="line">"If they're not, no big deal, don't worry about it. But if they are…"</p>
+        <p class="line">"…do me one favor: <em>send a one-line email intro.</em> Just 'John, meet Eric. Eric, meet John. Take it from here.'"</p>
+      </div>
+    </div>
+    <div class="pull">Why the email matters: without it, they'll just <em>mention</em> you. The prospect pulls up your site, then opens Instagram and email — and <b>forgets you exist.</b> The one-line intro is what actually connects you.</div>
+  </section>
+
+  <!-- TAKEAWAYS -->
+  <section style="border-bottom:none;">
+    <div class="take">
+      <h2>If You Do Nothing Else</h2>
+      <ol>
+        <li>Run sales in order: <b>right prospect → right message → numbers.</b></li>
+        <li>Point outbound only at <b>whales that fit your profile</b> and already outsource.</li>
+        <li>Spread effort across the <b>Prospecting Pie</b> — don't live on one funnel.</li>
+        <li>Lock in <b>one or two strategic partners</b> and meet monthly.</li>
+        <li>Pick your weekly activity numbers (<b>Cookbook</b>) and hit the total.</li>
+        <li>Set a monthly <b>referral-ask number</b>, detach from the outcome, and use the scripts.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
